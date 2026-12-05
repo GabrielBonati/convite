@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bora sair, boiadeira?</title>
+<meta property="og:title" content="Tenho um convite pra você">
+<meta property="og:description" content="Abre aí, boiadeira.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3ee,#1c0f1a);--card:light-dark(#fff,#2a1626);--ink:light-dark(#2a1022,#ffeef6);--soft:light-dark(#7a4a66,#d9b3c7);--pink:#e8337c;--jeans:light-dark(#2f4f86,#7fa2e0);--gold:#f2b33d;--line:light-dark(#f3c3d6,#4a2a40)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Rye,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+.wrap{max-width:640px;margin:0 auto;padding:clamp(16px,4vw,40px) 16px 110px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Tela de abertura (o toque libera a música no navegador) */
+.gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:linear-gradient(#ff8fb8,#ffb36b);padding:24px;text-align:center;transition:opacity .5s}
+.gate.out{opacity:0;pointer-events:none}
+.env{width:min(320px,80vw);aspect-ratio:3/2;background:#fff;border-radius:16px;position:relative;box-shadow:0 20px 50px -15px rgba(125,35,82,.6);margin:0 auto 22px;animation:bob 3s ease-in-out infinite}
+.env::before{content:"";position:absolute;inset:0 0 40% 0;background:#ffd1e3;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:16px 16px 0 0}
+.env i{position:absolute;left:50%;top:52%;width:54px;height:54px;margin:-27px;background:var(--pink);border-radius:50%;box-shadow:0 0 0 6px #fff}
+.env i::after{content:"";position:absolute;inset:14px;background:#fff;clip-path:path("M13 6C10 0 0 2 2 10L13 22 24 10C26 2 16 0 13 6Z")}
+.gate h1{color:#fff;font-size:clamp(28px,7vw,42px);text-shadow:0 2px 0 rgba(125,35,82,.35)}
+.gate button{margin-top:18px;font:800 18px Nunito,sans-serif;background:#fff;color:var(--pink);border:0;border-radius:999px;padding:14px 28px;min-height:52px;cursor:pointer}
+@keyframes bob{50%{transform:translateY(-8px)}}
+
+.hero{background:var(--card);border-radius:28px;overflow:hidden;box-shadow:0 18px 50px -20px rgba(232,51,124,.45);border:2px solid var(--line)}
+.scene{display:block;width:100%;height:auto}
+.hero-txt{padding:22px clamp(18px,5vw,36px) 28px;text-align:center}
+.hero h1{font-size:clamp(32px,7vw,48px);color:var(--pink)}
+.hero p{margin:12px auto 0;max-width:30em;color:var(--soft)}
+.hat{animation:bob 3.2s ease-in-out infinite}
+.sec{margin-top:28px}
+.sec h2{font-size:clamp(24px,5vw,30px);color:var(--jeans);margin-bottom:12px}
+.req{background:var(--pink);color:#fff;border-radius:22px;padding:22px clamp(18px,5vw,30px)}
+.req h2{color:#fff}.req ol{margin:0;padding-left:1.3em;font-size:19px}.req li+li{margin-top:6px}
+.req small{display:block;margin-top:10px;opacity:.85;font-size:15px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px clamp(16px,5vw,26px)}
+.yt{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.yt>*{position:absolute;inset:0;width:100%;height:100%}
+.list{display:grid;gap:8px;margin-top:12px}
+.song{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--bg);border:2px solid transparent;border-radius:14px;padding:10px 14px;color:var(--ink);font:600 16px Nunito,sans-serif;cursor:pointer;min-height:48px;text-decoration:none}
+.song.on{border-color:var(--pink)}
+.disc{flex:none;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,var(--gold) 0 18%,#2a1022 19% 100%)}
+.song.on .disc{animation:spin 2.5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hint{color:var(--soft);font-size:14px;margin:8px 0 0}
+
+form{display:grid;gap:18px}
+.plan{background:var(--bg);border-radius:16px;padding:14px 16px}.plan b{color:var(--pink)}
+.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;min-height:44px}
+.opt:has(input:checked){border-color:var(--pink);background:light-dark(#fff0f6,#3a1b31)}
+.opt input{accent-color:var(--pink);width:20px;height:20px;margin-top:3px;flex:none}
+.opt b{display:block}.opt span{color:var(--soft);font-size:15px}
+.lbl{font-weight:800;display:block;margin-bottom:6px}
+select,textarea{width:100%;font:16px Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px}
+select:focus,textarea:focus{outline:3px solid var(--gold);outline-offset:1px}
+textarea{min-height:80px;resize:vertical}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+.btns{display:flex;gap:12px;align-items:center;flex-wrap:wrap;min-height:60px}
+.yes{font:800 19px Nunito,sans-serif;background:var(--pink);color:#fff;border:0;border-radius:999px;padding:14px 30px;cursor:pointer;min-height:52px;box-shadow:0 8px 20px -8px var(--pink);text-decoration:none;display:inline-block}
+.yes:focus-visible,.no:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.no{font:600 15px Nunito,sans-serif;background:transparent;color:var(--soft);border:2px dashed var(--line);border-radius:999px;padding:10px 18px;cursor:pointer;min-height:44px;transition:transform .25s}
+.err{color:#d11a4f;font-weight:700;min-height:1.2em;margin:0}
+.done{display:none;text-align:center;border-color:var(--pink)}
+.done h2{color:var(--pink);font-size:clamp(28px,6vw,40px)}
+.sum{margin:16px auto 0;display:inline-grid;gap:4px;text-align:left;background:var(--bg);border-radius:14px;padding:14px 18px}
+.wa{background:#25a35a;box-shadow:none;margin-top:14px}
+.again{margin-top:10px;background:none;border:0;color:var(--soft);text-decoration:underline;font:15px Nunito,sans-serif;cursor:pointer;min-height:44px}
+
+.bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:40;display:none;align-items:center;gap:10px;background:#2a1022;color:#fff;border-radius:999px;padding:6px 8px 6px 16px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);max-width:calc(100% - 24px)}
+.bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.bar button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--pink);color:#fff;font:800 16px Nunito,sans-serif;cursor:pointer}
+.bar button+button{background:#4a2a40}
+footer{text-align:center;color:var(--soft);font-size:14px;margin-top:36px}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <div>
+    <div class="env"><i></i></div>
+    <h1>Chegou um convite pra você</h1>
+    <button type="button" id="open">Abrir</button>
+  </div>
+</div>
+
+<div class="wrap">
+<section class="hero">
+<svg class="scene" viewBox="0 0 640 300" role="img" aria-label="Pôr do sol no pasto com um chapéu de cowboy rosa">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fb8"/><stop offset=".6" stop-color="#ffb36b"/><stop offset="1" stop-color="#ffd48a"/></linearGradient>
+<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4c8"/><stop offset="1" stop-color="#ffc24d"/></radialGradient>
+<linearGradient id="hatg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5c9d"/><stop offset="1" stop-color="#c81e63"/></linearGradient>
+<path id="heart" d="M0 4C-6-4-14 2-8 9L0 16 8 9C14 2 6-4 0 4Z"/>
+</defs>
+<rect width="640" height="300" fill="url(#sky)"/>
+<circle cx="320" cy="215" r="92" fill="url(#sun)"/>
+<path d="M0 220Q120 180 250 212T470 200T640 214V300H0Z" fill="#e0679a"/>
+<path d="M0 248Q160 220 330 246T640 238V300H0Z" fill="#b93a73"/>
+<path d="M0 274Q200 258 400 276T640 270V300H0Z" fill="#7d2352"/>
+<g stroke="#7d2352" stroke-width="4" stroke-linecap="round">
+<path d="M40 262V226M90 258V222M140 254V218"/><path d="M30 236H150M30 248H150" stroke-width="3"/>
+<path d="M500 256V220M550 258V222M600 260V224"/><path d="M490 232H610M490 244H610" stroke-width="3"/>
+</g>
+<g class="hat">
+<ellipse cx="320" cy="172" rx="118" ry="22" fill="#000" opacity=".12"/>
+<path d="M210 150Q320 196 430 150Q440 168 410 176Q320 200 230 176Q200 168 210 150Z" fill="url(#hatg)"/>
+<path d="M262 152Q256 90 288 78Q310 92 320 80Q330 92 352 78Q384 90 378 152Q320 170 262 152Z" fill="url(#hatg)"/>
+<path d="M264 138Q320 156 376 138L378 152Q320 170 262 152Z" fill="#f2b33d"/>
+<path d="M290 84Q300 96 316 88" stroke="#ffd1e3" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
+</g>
+<g fill="#fff"><use href="#heart" x="150" y="70" opacity=".9"/><use href="#heart" x="480" y="56" opacity=".75"/><use href="#heart" x="540" y="110" opacity=".6"/><use href="#heart" x="100" y="128" opacity=".55"/></g>
+</svg>
+<div class="hero-txt">
+<h1>Ô boiadeira, bora sair comigo?</h1>
+<p>Fiz esse convite com trilha da Ana Castela porque um “vamos sair?” no zap ia ser pouco pra você. Jantar japonês por minha conta. Você só escolhe o dia e o horário e me dá o sim.</p>
+</div>
+</section>
+
+<section class="sec req">
+<h2>Requisitos</h2>
+<ol><li><b>Estar bonita pra mim.</b></li><li>O resto eu resolvo.</li></ol>
+<small>(o primeiro você já cumpre sem esforço)</small>
+</section>
+
+<section class="sec">
+<h2>Trilha sonora</h2>
+<div class="card">
+  <div class="yt" id="ytBox"><div id="yt"></div></div>
+  <div class="list" id="songs"></div>
+</div>
+</section>
+
+<section class="sec" id="formSec">
+<h2>Sua resposta</h2>
+<form class="card" id="f" novalidate>
+  <div class="plan">
+    <b>O plano:</b> um jantar num japonês legal, tipo Sushi Nami, Standing Sushi Bar ou Maza. O lugar é por minha conta.
+  </div>
+  <div class="row">
+    <div><label class="lbl" for="date">Qual dia?</label><select id="date"></select></div>
+    <div><label class="lbl" for="time">Que horas?</label><select id="time"></select></div>
+  </div>
+  <div><label class="lbl" for="note">Algum recado? (opcional)</label>
+  <textarea id="note" maxlength="400" placeholder="Se quer que eu te busque, alguma preferência..."></textarea></div>
+  <p class="err" id="err" role="alert"></p>
+  <div class="btns">
+    <button class="yes" type="submit">Aceito!</button>
+    <button class="no" type="button" id="no">Não</button>
+  </div>
+</form>
+</section>
+
+<section class="sec card done" id="done" aria-live="polite">
+<h2>Eba! Tá marcado</h2>
+<p>Agora é só ficar bonita (fácil). O resto é comigo.</p>
+<div class="sum" id="sum"></div>
+<p class="hint" id="saveMsg"></p>
+<a class="yes wa" id="wa" href="#" target="_blank" rel="noopener">Mandar pra ele no WhatsApp</a><br>
+<button class="again" type="button" id="again">Mudar a resposta</button>
+</section>
+
+<footer>Feito com carinho e um pouco de sertanejo.</footer>
+</div>
+
+<div class="bar" id="bar">
+  <span id="now">Tocando</span>
+  <button type="button" id="pp" aria-label="Pausar">❚❚</button>
+  <button type="button" id="nx" aria-label="Próxima">›</button>
+</div>
+
+<script>
+{
+/* ===================== CONFIGURE AQUI ===================== */
+// 1) Cole o link do YouTube de cada música (do canal oficial).
+// O título aparece sozinho (vem do YouTube). Dá pra adicionar mais músicas na lista.
+const SONGS=[
+  {t:"", yt:"https://www.youtube.com/watch?v=MO37-1KgcI4"}
+];
+// 2) Seu WhatsApp com DDI e DDD, só números. Ex: "5511999999999"
+const WHATS="5511984048659";
+// 3) (Opcional) Endpoint do Formspree pra receber a resposta por e-mail.
+//    Ex: "https://formspree.io/f/abcdwxyz"
+const FORMSPREE="";
+/* ========================================================== */
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:""};
+SONGS.forEach(s=>s.id=ytId(s.yt));
+const playable=SONGS.filter(s=>s.id);
+
+/* ---------- Lugares ---------- */
+
+/* ---------- Dias: sextas, sábados e domingos até fim de fevereiro ---------- */
+const today=new Date();today.setHours(0,0,0,0);
+const end=new Date(2027,1,28);
+const fmtD=new Intl.DateTimeFormat("pt-BR",{weekday:"long",day:"numeric",month:"short"});
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+let html='<option value="">Escolhe o dia</option>',group="";
+for(const d=new Date(today.getTime()+864e5);d<=end;d.setDate(d.getDate()+1)){
+  const w=d.getDay();if(w!==5&&w!==6&&w!==0)continue;
+  const fri=new Date(d);fri.setDate(d.getDate()-((w+2)%7));
+  const g=`Fim de semana de ${fri.getDate()}/${fri.getMonth()+1}`;
+  if(g!==group){html+=(group?"</optgroup>":"")+`<optgroup label="${g}">`;group=g}
+  const label=cap(fmtD.format(d).replace(".",""));
+  html+=`<option value="${esc(label)}">${esc(label)}</option>`;
+}
+$("date").innerHTML=html+"</optgroup>";
+
+/* ---------- Horários ---------- */
+const slots=(a,b)=>{const r=[];for(let m=a;m<=b;m+=30)r.push(`${Math.floor(m/60)}h${m%60?"30":""}`);return r};
+$("time").innerHTML='<option value="">Escolhe o horário</option>'+slots(19*60,21*60+30).map(h=>`<option value="${h}">${h}</option>`).join("");
+
+/* ---------- Música (YouTube IFrame API) ---------- */
+let player=null,cur=0,playing=false;
+const renderSongs=()=>{
+  $("songs").innerHTML=(playable.length?playable:SONGS).map((s,i)=>playable.length
+   ?`<button type="button" class="song${i===cur&&playing?" on":""}" data-i="${i}"><i class="disc"></i>${esc(s.t||"Ana Castela")}</button>`
+   :`<a class="song" href="https://open.spotify.com/search/${encodeURIComponent("Ana Castela "+s.t)}" target="_blank" rel="noopener"><i class="disc"></i>${esc(s.t)} · Ana Castela</a>`).join("");
+};
+if(!playable.length)$("ytBox").style.display="none";
+renderSongs();
+const setBar=()=>{$("now").textContent=(playing?"Tocando: ":"Pausado: ")+(playable[cur].t||"Ana Castela");$("pp").textContent=playing?"❚❚":"▶";$("pp").setAttribute("aria-label",playing?"Pausar":"Tocar");renderSongs()};
+const playIdx=i=>{cur=(i+playable.length)%playable.length;if(player&&player.loadVideoById)player.loadVideoById(playable[cur].id)};
+const loadYT=()=>new Promise(res=>{
+  if(!playable.length)return res();
+  window.onYouTubeIframeAPIReady=()=>{
+    player=new YT.Player("yt",{videoId:playable[0].id,playerVars:{autoplay:1,playsinline:1,rel:0},
+      events:{onReady:e=>{e.target.playVideo();res()},
+              onStateChange:e=>{if(e.data===1){const vd=player.getVideoData&&player.getVideoData();if(vd&&vd.title)playable[cur].t=vd.title;playing=true;$("bar").style.display="flex";setBar()}
+                                 else if(e.data===2){playing=false;setBar()}
+                                 else if(e.data===0){playIdx(cur+1)}}}});
+  };
+  const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.append(s);
+});
+$("songs").addEventListener("click",e=>{const b=e.target.closest("button.song");if(b)playIdx(+b.dataset.i)});
+$("pp").addEventListener("click",()=>{if(!player)return;playing?player.pauseVideo():player.playVideo()});
+$("nx").addEventListener("click",()=>playIdx(cur+1));
+if(playable.length<2)$("nx").style.display="none";
+
+$("open").addEventListener("click",()=>{$("gate").classList.add("out");loadYT();setTimeout(()=>$("gate").remove(),600)});
+
+/* ---------- Botão "Não" que foge ---------- */
+const no=$("no");let dodges=0;
+const dodge=e=>{e.preventDefault();dodges++;no.style.transform=`translate(${(Math.random()*160-80)|0}px,${(Math.random()*40-20)|0}px)`;no.textContent=["Não","Tem certeza?","Pensa melhor","Ops, errou","Clica no outro"][Math.min(dodges,4)]};
+no.addEventListener("pointerenter",dodge);no.addEventListener("click",dodge);
+
+/* ---------- Resposta ---------- */
+const LS="convite-resposta";
+const save=v=>{try{localStorage.setItem(LS,JSON.stringify(v))}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(LS)||"null")}catch(e){return null}};
+
+const showDone=(r,msg)=>{
+  const sum=$("sum");sum.innerHTML="";
+  [["Jantar","japonês, por conta dele"],["Dia",r.date],["Horário",r.time]].forEach(([k,v])=>{const div=document.createElement("div"),b=document.createElement("b");b.textContent=k+": ";div.append(b,document.createTextNode(v));sum.append(div)});
+  const txt=`Aceito! 💗\nJantar japonês\nDia: ${r.date}\nHorário: ${r.time}${r.note?"\nRecado: "+r.note:""}`;
+  $("wa").href=`https://wa.me/${WHATS}?text=${encodeURIComponent(txt)}`;
+  $("saveMsg").textContent=msg||"";
+  $("formSec").style.display="none";$("done").style.display="block";
+};
+const prev=load();if(prev)showDone(prev,"Você já respondeu. Pode mudar se quiser.");
+
+$("again").addEventListener("click",()=>{$("done").style.display="none";$("formSec").style.display="block";
+  const p=load();if(!p)return;$("date").value=p.date;$("time").value=p.time;$("note").value=p.note||""});
+
+$("f").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const date=$("date").value,time=$("time").value;
+  const miss=!date?"Falta escolher o dia.":!time?"Falta escolher o horário.":"";
+  $("err").textContent=miss;if(miss)return;
+  const r={date,time,note:$("note").value.trim().slice(0,400),tentativasDeClicarNoNao:dodges,em:new Date().toLocaleString("pt-BR")};
+  let msg="Agora toca no botão verde pra ele receber.";
+  if(FORMSPREE){try{const res=await fetch(FORMSPREE,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(r)});if(res.ok)msg="Resposta enviada! Se quiser, manda no WhatsApp também."}catch(err){}}
+  save(r);showDone(r,msg);$("done").scrollIntoView({behavior:"smooth",block:"start"});
+});
+}
+</script>
+</body>
+</html>
